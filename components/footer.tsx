@@ -3,52 +3,79 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { siteConfig } from "@/config/siteConfig";
 
 export function Footer() {
+  const { brand, footer, contact } = siteConfig;
+  const quickLinks = "quickLinks" in footer ? footer.quickLinks : [];
+  const legal = "legal" in footer ? footer.legal : [];
+
   return (
-    <footer className="border-t border-border/30 bg-background">
-      {/* Main Footer */}
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+    <footer className="border-t border-white/[0.06] bg-background" role="contentinfo">
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-16 md:py-20">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-12 lg:gap-8">
           {/* Brand */}
           <div className="lg:col-span-1 space-y-6">
             <Link href="/" className="flex items-center space-x-3 group">
               <div className="flex-shrink-0">
-                <Image 
-                  src="/fevicon version-01.png" 
-                  alt="Fibreglass Technologies" 
-                  width={40} 
-                  height={40}
+                <Image
+                  src={brand.logoPath}
+                  alt={brand.name}
+                  width={56}
+                  height={56}
                   priority
+                  className="w-12 h-12 sm:w-14 sm:h-14"
                 />
               </div>
               <span className="text-xl font-bold tracking-tight">
-                <span className="text-primary">Fibreglass</span>
-                <span className="text-foreground/80"> Technologies</span>
+                <span className="text-primary">{brand.name.split(" ")[0]}</span>
+                <span className="text-foreground/80">
+                  {" "}
+                  {brand.name.split(" ").slice(1).join(" ")}
+                </span>
               </span>
             </Link>
-            <p className="text-muted-foreground leading-relaxed">
-              Built to Last. Finished to Perfection. Premium fibreglass pool renovations across New Zealand.
+            <p className="text-muted-foreground leading-relaxed text-sm">
+              {footer.tagline}
             </p>
-            <p className="font-display italic text-lg text-primary/80">
-              &quot;Renew. Reinforce. Reimagine.&quot;
+            <p className="font-display italic text-base text-primary/80">
+              &quot;{footer.quote}&quot;
             </p>
           </div>
 
+          {/* Quick Links */}
+          {quickLinks.length > 0 && (
+            <div className="space-y-6">
+              <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground/50">
+                Quick Links
+              </h4>
+              <ul className="space-y-3">
+                {quickLinks.map((item: { label: string; href: string }) => (
+                  <li key={item.label}>
+                    <Link
+                      href={item.href}
+                      className="text-muted-foreground hover:text-primary transition-colors duration-300 flex items-center group text-sm"
+                    >
+                      {item.label}
+                      <ArrowUpRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+
           {/* Services */}
           <div className="space-y-6">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground/50">Services</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground/50">
+              Services
+            </h4>
             <ul className="space-y-3">
-              {[
-                { label: "Full Resurfacing", href: "/services" },
-                { label: "Gelcoat Recolouring", href: "/services" },
-                { label: "Structural Repairs", href: "/services" },
-                { label: "Pool Modernisation", href: "/services" },
-              ].map((item) => (
+              {footer.services.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-300 flex items-center group"
+                    className="text-muted-foreground hover:text-primary transition-colors duration-300 flex items-center group text-sm"
                   >
                     {item.label}
                     <ArrowUpRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -60,18 +87,15 @@ export function Footer() {
 
           {/* Company */}
           <div className="space-y-6">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground/50">Company</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground/50">
+              Company
+            </h4>
             <ul className="space-y-3">
-              {[
-                { label: "Why Fibreglass?", href: "/whyfibreglass" },
-                { label: "Our Process", href: "/process" },
-                { label: "Testimonials", href: "/testimonials" },
-                { label: "Contact Us", href: "/contact" },
-              ].map((item) => (
+              {footer.company.map((item) => (
                 <li key={item.label}>
                   <Link
                     href={item.href}
-                    className="text-muted-foreground hover:text-primary transition-colors duration-300 flex items-center group"
+                    className="text-muted-foreground hover:text-primary transition-colors duration-300 flex items-center group text-sm"
                   >
                     {item.label}
                     <ArrowUpRight className="h-3 w-3 ml-1 opacity-0 group-hover:opacity-100 transition-opacity" />
@@ -83,41 +107,60 @@ export function Footer() {
 
           {/* Contact */}
           <div className="space-y-6">
-            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground/50">Contact</h4>
+            <h4 className="text-sm font-semibold uppercase tracking-wider text-foreground/50">
+              Contact
+            </h4>
             <ul className="space-y-4">
-              <li className="flex items-center space-x-3 text-muted-foreground">
-                <div className="p-2 rounded-full bg-primary/10">
-                  <Phone className="h-4 w-4 text-primary" />
-                </div>
-                <span>0800 POOL FIX</span>
-              </li>
-              <li className="flex items-center space-x-3 text-muted-foreground">
+              {contact.phone && (
+                <li className="flex items-center space-x-3 text-muted-foreground text-sm">
+                  <div className="p-2 rounded-full bg-primary/10">
+                    <Phone className="h-4 w-4 text-primary" />
+                  </div>
+                  <span>{contact.phone}</span>
+                </li>
+              )}
+              <li className="flex items-center space-x-3 text-muted-foreground text-sm">
                 <div className="p-2 rounded-full bg-primary/10">
                   <Mail className="h-4 w-4 text-primary" />
                 </div>
-                <span>info@fibreglasstech.co.nz</span>
+                <a
+                  href={`mailto:${contact.email}`}
+                  className="hover:text-primary transition-colors"
+                >
+                  {contact.email}
+                </a>
               </li>
-              <li className="flex items-center space-x-3 text-muted-foreground">
+              <li className="flex items-center space-x-3 text-muted-foreground text-sm">
                 <div className="p-2 rounded-full bg-primary/10">
                   <MapPin className="h-4 w-4 text-primary" />
                 </div>
-                <span>Nationwide Service</span>
+                <span>{contact.location}</span>
               </li>
             </ul>
           </div>
         </div>
       </div>
 
-      {/* Bottom Bar */}
-      <div className="border-t border-border/30">
-        <div className="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <div className="border-t border-white/[0.04]">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center gap-4">
-            <p className="text-sm text-muted-foreground">
-              © 2026 Fibreglass Technologies. All rights reserved.
-            </p>
-            <p className="text-sm text-muted-foreground">
-              Premium Pool Renovations • Nationwide NZ
-            </p>
+            <div className="flex flex-wrap justify-center md:justify-start gap-4 md:gap-6">
+              <p className="text-sm text-muted-foreground">{footer.copyright}</p>
+              {legal.length > 0 && (
+                <div className="flex gap-4">
+                  {legal.map((item: { label: string; href: string }) => (
+                    <Link
+                      key={item.label}
+                      href={item.href}
+                      className="text-sm text-muted-foreground hover:text-primary transition-colors"
+                    >
+                      {item.label}
+                    </Link>
+                  ))}
+                </div>
+              )}
+            </div>
+            <p className="text-sm text-muted-foreground">{footer.location}</p>
           </div>
         </div>
       </div>

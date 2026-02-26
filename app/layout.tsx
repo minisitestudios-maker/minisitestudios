@@ -1,13 +1,15 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import { Playfair_Display } from "next/font/google";
+import { Inter } from "next/font/google";
+import { Geist_Mono } from "next/font/google";
 import "./globals.css";
-import { Navigation } from "@/components/navigation";
-import { Footer } from "@/components/footer";
+import { LayoutWrapper } from "@/components/LayoutWrapper";
+import { siteConfig } from "@/config/siteConfig";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  display: "swap",
 });
 
 const geistMono = Geist_Mono({
@@ -15,16 +17,36 @@ const geistMono = Geist_Mono({
   subsets: ["latin"],
 });
 
-const playfair = Playfair_Display({
-  variable: "--font-playfair",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  style: ["normal", "italic"],
-});
-
 export const metadata: Metadata = {
-  title: "Fibreglass Technologies | Premium Pool Renovations Nationwide",
-  description: "Built to Last. Finished to Perfection. Premium fibreglass pool renovations across New Zealand. Expert resurfacing, repairs, and modernisation services.",
+  metadataBase: new URL(siteConfig.metadata.siteUrl),
+  title: {
+    default: siteConfig.metadata.title,
+    template: `%s | ${siteConfig.brand.name}`,
+  },
+  description: siteConfig.metadata.description,
+  keywords: [...siteConfig.metadata.keywords],
+  openGraph: {
+    title: siteConfig.metadata.title,
+    description: siteConfig.metadata.description,
+    url: siteConfig.metadata.siteUrl,
+    siteName: siteConfig.brand.name,
+    images: [siteConfig.metadata.ogImage],
+    locale: "en_AU",
+    type: "website",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.metadata.title,
+    description: siteConfig.metadata.description,
+    images: [siteConfig.metadata.ogImage],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+  icons: {
+    icon: siteConfig.brand.faviconPath,
+  },
 };
 
 export default function RootLayout({
@@ -35,11 +57,9 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable} antialiased`}
+        className={`${inter.variable} ${geistMono.variable} font-sans antialiased`}
       >
-        <Navigation />
-        <main>{children}</main>
-        <Footer />
+        <LayoutWrapper>{children}</LayoutWrapper>
       </body>
     </html>
   );

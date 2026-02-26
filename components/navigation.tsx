@@ -6,15 +6,7 @@ import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
-
-const navItems = [
-  { href: "/", label: "Home" },
-  { href: "/services", label: "Services" },
-  { href: "/whyfibreglass", label: "Why Fibreglass?" },
-  { href: "/process", label: "Our Process" },
-  { href: "/testimonials", label: "Testimonials" },
-  { href: "/contact", label: "Contact" },
-];
+import { siteConfig } from "@/config/siteConfig";
 
 export function Navigation() {
   const pathname = usePathname();
@@ -29,92 +21,176 @@ export function Navigation() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
+  useEffect(() => {
+    if (mobileMenuOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
+
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setMobileMenuOpen(false);
+    };
+    if (mobileMenuOpen) {
+      window.addEventListener("keydown", handleEscape);
+    }
+    return () => window.removeEventListener("keydown", handleEscape);
+  }, [mobileMenuOpen]);
+
+  const { brand, navigation, navCtaLabel } = siteConfig;
+  const ctaLabel = navCtaLabel;
+
   return (
     <nav
-      className={`fixed top-0 z-50 w-full transition-all duration-500 ${
+      className={`sticky top-0 z-50 w-full transition-all duration-300 ${
         scrolled
-          ? "bg-background/95 backdrop-blur-lg border-b border-border/50 py-3"
-          : "bg-transparent py-6"
+          ? "bg-background/85 backdrop-blur-xl border-b border-white/[0.06] shadow-[0_1px_0_rgba(255,255,255,0.04)]"
+          : "bg-background/40 backdrop-blur-md border-b border-transparent"
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between">
-          <Link href="/" className="flex items-center space-x-3 group">
-            <div className="transition-transform duration-300 group-hover:scale-105">
-              <Image 
-                src="/fevicon version-01.png" 
-                alt="Fibreglass Technologies" 
-                width={44} 
-                height={44}
-                priority
-              />
-            </div>
-            <span className="text-xl font-bold tracking-tight hidden sm:block">
-              <span className="text-primary">Fibreglass</span>
-              <span className="text-foreground/80"> Technologies</span>
+      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
+        <div className="flex h-[4.5rem] md:h-20 items-center justify-between gap-4">
+          {/* Logo */}
+          <Link
+            href="/"
+            className="flex items-center gap-3 sm:gap-4 min-h-[48px] shrink-0 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded-lg"
+          >
+            <Image
+              src={brand.logoPath}
+              alt={brand.name}
+              width={80}
+              height={80}
+              priority
+              className="transition-transform duration-300 hover:scale-[1.02] object-contain w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-[72px] lg:h-[72px]"
+            />
+            <span className="text-lg md:text-xl font-bold tracking-tight hidden sm:block">
+              <span className="text-primary">{brand.name.split(" ")[0]}</span>
+              <span className="text-foreground/80">
+                {" "}
+                {brand.name.split(" ").slice(1).join(" ")}
+              </span>
             </span>
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex lg:items-center lg:space-x-8">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative text-sm font-medium tracking-wide transition-colors duration-300 hover:text-primary ${
-                  pathname === item.href
-                    ? "text-primary"
-                    : "text-foreground/70"
-                }`}
-              >
-                {item.label}
-                {pathname === item.href && (
-                  <span className="absolute -bottom-1 left-0 right-0 h-0.5 bg-primary rounded-full" />
-                )}
-              </Link>
-            ))}
-            <Button asChild className="ml-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full px-6">
-              <Link href="/contact">Free Assessment</Link>
+          <div className="hidden lg:flex lg:items-center lg:gap-8">
+            {navigation.map((item) => {
+              const isActive = pathname === item.href;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`group relative py-2 text-sm font-medium tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded px-1 ${
+                    isActive
+                      ? "text-primary"
+                      : "text-foreground/70 hover:text-foreground"
+                  }`}
+                >
+                  {item.label}
+                  <span
+                    className={`absolute bottom-0 left-0 h-0.5 bg-primary rounded-full transition-all duration-300 ease-out ${
+                      isActive ? "w-full" : "w-0 group-hover:w-full"
+                    }`}
+                    aria-hidden="true"
+                  />
+                </Link>
+              );
+            })}
+            <Button
+              asChild
+              className="ml-2 font-semibold bg-primary hover:bg-primary text-primary-foreground rounded-xl px-5 h-9 text-sm shadow-md shadow-primary/15 transition-all duration-200 hover:shadow-primary/25 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
+            >
+              <Link href="/contact">{ctaLabel}</Link>
             </Button>
           </div>
 
-          {/* Mobile Menu Button */}
-          <Button
-            variant="ghost"
-            size="icon"
-            className="lg:hidden text-foreground hover:text-primary"
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          >
-            {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
-          </Button>
+          {/* Mobile: CTA + Hamburger */}
+          <div className="flex lg:hidden items-center gap-2">
+            <Button
+              asChild
+              size="sm"
+              className="font-semibold bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl px-4 h-9 text-sm shrink-0"
+            >
+              <Link href="/contact">{ctaLabel}</Link>
+            </Button>
+            <Button
+              variant="ghost"
+              size="icon"
+              className="h-10 w-10 rounded-lg text-foreground hover:text-primary hover:bg-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-nav"
+              aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
+            >
+              {mobileMenuOpen ? (
+                <X className="h-6 w-6" aria-hidden />
+              ) : (
+                <Menu className="h-6 w-6" aria-hidden />
+              )}
+            </Button>
+          </div>
         </div>
+      </div>
 
-        {/* Mobile Navigation */}
+      {/* Mobile Slide-over Menu */}
+      <div
+        id="mobile-nav"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Mobile navigation"
+        className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
+          mobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
+        }`}
+      >
+        {/* Backdrop */}
+        <button
+          type="button"
+          className="absolute inset-0 bg-black/60 backdrop-blur-sm transition-opacity"
+          onClick={() => setMobileMenuOpen(false)}
+          aria-label="Close menu"
+        />
+
+        {/* Slide-over Panel */}
         <div
-          className={`lg:hidden overflow-hidden transition-all duration-300 ${
-            mobileMenuOpen ? "max-h-96 opacity-100 mt-6" : "max-h-0 opacity-0"
+          className={`absolute top-0 right-0 h-full w-full max-w-xs bg-background/98 backdrop-blur-xl border-l border-border/50 shadow-2xl transition-transform duration-300 ease-out ${
+            mobileMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="glass rounded-2xl p-6 space-y-4">
-            {navItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block text-lg font-medium transition-colors hover:text-primary ${
-                  pathname === item.href
-                    ? "text-primary"
-                    : "text-foreground/70"
-                }`}
+          <div className="flex flex-col h-full pt-20 pb-8 px-6">
+            <nav className="flex flex-col gap-1">
+              {navigation.map((item) => {
+                const isActive = pathname === item.href;
+                return (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setMobileMenuOpen(false)}
+                    className={`block py-3 px-4 rounded-lg text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background -outline-offset-2 ${
+                      isActive
+                        ? "text-primary bg-primary/10"
+                        : "text-foreground/80 hover:text-foreground hover:bg-muted/50"
+                    }`}
+                  >
+                    {item.label}
+                  </Link>
+                );
+              })}
+            </nav>
+            <div className="mt-auto pt-6 border-t border-border/50">
+              <Button
+                asChild
+                className="w-full font-semibold bg-primary hover:bg-primary/90 text-primary-foreground rounded-full h-11"
               >
-                {item.label}
-              </Link>
-            ))}
-            <Button asChild className="w-full mt-4 bg-primary hover:bg-primary/90 text-primary-foreground rounded-full">
-              <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                Free Assessment
-              </Link>
-            </Button>
+                <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
+                  {ctaLabel}
+                </Link>
+              </Button>
+            </div>
           </div>
         </div>
       </div>

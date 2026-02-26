@@ -6,9 +6,9 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
+  --font-sans: var(--font-inter), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
-  --font-display: var(--font-playfair);
+  --font-display: var(--font-inter), system-ui, sans-serif;
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -49,38 +49,38 @@
 
 :root {
   --radius: 0.5rem;
-  /* Dark theme with Gold/Amber accent from logo */
+  /* Logo-derived palette: teal primary, charcoal secondary, royal blue accent */
   --background: #0f1419;
   --foreground: #f5f5f5;
   --card: #1a1f26;
   --card-foreground: #f5f5f5;
   --popover: #1a1f26;
   --popover-foreground: #f5f5f5;
-  --primary: #c9a227;
-  --primary-foreground: #0f1419;
-  --secondary: #252b33;
+  --primary: #009688;
+  --primary-foreground: #ffffff;
+  --secondary: #263238;
   --secondary-foreground: #f5f5f5;
-  --muted: #252b33;
+  --muted: #263238;
   --muted-foreground: #9ca3af;
-  --accent: #d4a84c;
-  --accent-foreground: #0f1419;
+  --accent: #2196f3;
+  --accent-foreground: #ffffff;
   --destructive: #ef4444;
   --border: #2d333b;
   --input: #2d333b;
-  --ring: #c9a227;
-  --chart-1: #c9a227;
-  --chart-2: #d4a84c;
-  --chart-3: #b8942a;
-  --chart-4: #e0be5c;
-  --chart-5: #a88b24;
+  --ring: #009688;
+  --chart-1: #009688;
+  --chart-2: #2196f3;
+  --chart-3: #00bcd4;
+  --chart-4: #4db6ac;
+  --chart-5: #00897b;
   --sidebar: #141920;
   --sidebar-foreground: #f5f5f5;
-  --sidebar-primary: #c9a227;
-  --sidebar-primary-foreground: #0f1419;
-  --sidebar-accent: #252b33;
+  --sidebar-primary: #009688;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #263238;
   --sidebar-accent-foreground: #f5f5f5;
   --sidebar-border: #2d333b;
-  --sidebar-ring: #c9a227;
+  --sidebar-ring: #009688;
 }
 
 @layer base {
@@ -204,9 +204,9 @@
 .delay-700 { animation-delay: 700ms; }
 .delay-800 { animation-delay: 800ms; }
 
-/* Gradient text - Gold gradient matching logo */
+/* Gradient text - Teal/blue from logo */
 .text-gradient {
-  background: linear-gradient(135deg, #e0be5c, #c9a227, #b8942a);
+  background: linear-gradient(135deg, #00bcd4, #009688, #00897b);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -216,19 +216,54 @@
 .glass {
   background: rgba(26, 31, 38, 0.85);
   backdrop-filter: blur(12px);
-  border: 1px solid rgba(201, 162, 39, 0.1);
+  border: 1px solid rgba(0, 150, 136, 0.15);
 }
 
-/* Hero background effects - with gold undertones */
+/* Hero background effects - teal/blue undertones */
 .hero-gradient {
   background: 
-    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(201, 162, 39, 0.12), transparent),
-    radial-gradient(ellipse 60% 40% at 80% 80%, rgba(212, 168, 76, 0.08), transparent),
-    radial-gradient(ellipse 50% 30% at 20% 60%, rgba(184, 148, 42, 0.08), transparent),
+    radial-gradient(ellipse 70% 40% at 50% -10%, rgba(0, 150, 136, 0.07), transparent),
+    radial-gradient(ellipse 50% 30% at 85% 75%, rgba(33, 150, 243, 0.04), transparent),
+    radial-gradient(ellipse 40% 25% at 15% 55%, rgba(0, 188, 212, 0.04), transparent),
     linear-gradient(to bottom, #0f1419, #141920);
 }
 
-/* Water ripple effect - gold version */
+/* Hero vignette - subtle edge darkening */
+.hero-vignette {
+  background: radial-gradient(
+    ellipse 85% 85% at 50% 50%,
+    transparent 0%,
+    transparent 65%,
+    rgba(0, 0, 0, 0.25) 100%
+  );
+}
+
+/* Light noise/grain overlay */
+.hero-noise {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  opacity: 0.03;
+  pointer-events: none;
+}
+
+/* Premium CTA button - glow, lift, brightness */
+.btn-cta-premium {
+  box-shadow: 
+    0 0 16px rgba(0, 150, 136, 0.18),
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-cta-premium:hover {
+  box-shadow: 
+    0 0 28px rgba(0, 150, 136, 0.28),
+    0 8px 20px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  filter: brightness(1.06);
+}
+
+/* Water ripple effect - teal/blue */
 .water-ripple {
   position: relative;
   overflow: hidden;
@@ -242,21 +277,21 @@
   right: 0;
   bottom: 0;
   background: 
-    radial-gradient(circle at 20% 80%, rgba(201, 162, 39, 0.06), transparent 40%),
-    radial-gradient(circle at 80% 20%, rgba(212, 168, 76, 0.06), transparent 40%);
+    radial-gradient(circle at 20% 80%, rgba(0, 150, 136, 0.06), transparent 40%),
+    radial-gradient(circle at 80% 20%, rgba(33, 150, 243, 0.06), transparent 40%);
   animation: pulse-glow 4s ease-in-out infinite;
 }
 
-/* Card hover effects - gold glow */
+/* Card hover effects - teal glow */
 .card-hover {
-  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .card-hover:hover {
-  transform: translateY(-8px);
+  transform: translateY(-4px);
   box-shadow: 
-    0 20px 40px -10px rgba(201, 162, 39, 0.15),
-    0 0 0 1px rgba(201, 162, 39, 0.1);
+    0 16px 32px -8px rgba(0, 150, 136, 0.12),
+    0 0 0 1px rgba(0, 150, 136, 0.08);
 }
 
 /* Scroll indicator */
@@ -264,13 +299,50 @@
   animation: float 2s ease-in-out infinite;
 }
 
-/* Section divider - gold gradient */
-.section-divider {
-  height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(201, 162, 39, 0.3), transparent);
+/* Background watermark - responsive opacity via CSS variables */
+.bg-watermark-inner {
+  opacity: var(--wm-opacity-mobile, 0.05);
+}
+@media (min-width: 768px) {
+  .bg-watermark-inner {
+    opacity: var(--wm-opacity-desktop, 0.08);
+  }
 }
 
-/* Font display class */
+/* Section divider - teal gradient */
+.section-divider {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+}
+
+/* Font display class - Inter for headings (technical, high-performance) */
 .font-display {
-  font-family: var(--font-playfair), serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+}
+
+/* Marquee animation for companies carousel */
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 25s linear infinite;
+}
+
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+/* Consistent section padding */
+.section-padding {
+  @apply py-16 md:py-24;
+}
+
+.section-padding-sm {
+  @apply py-12 md:py-16;
 }

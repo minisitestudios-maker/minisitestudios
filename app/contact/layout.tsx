@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import { siteConfig } from "@/config/siteConfig";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Fibreglass Technologies",
-  description: "Get your free site assessment. Contact Fibreglass Technologies for expert pool renovation services across New Zealand.",
+  title: `Request Proposal | ${siteConfig.brand.name}`,
+  description:
+    "Request a proposal or book a free strategy call. No pressure — straight conversation about your goals. Melbourne-based web development and SEO agency.",
 };
 
 export default function ContactLayout({
