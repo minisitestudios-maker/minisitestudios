@@ -2,16 +2,22 @@
 
 import Link from "next/link";
 import Image from "next/image";
+import { createPortal } from "react-dom";
 import { usePathname } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Menu, X } from "lucide-react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { siteConfig } from "@/config/siteConfig";
 
 export function Navigation() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [mounted, setMounted] = useState(false);
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -42,8 +48,26 @@ export function Navigation() {
     return () => window.removeEventListener("keydown", handleEscape);
   }, [mobileMenuOpen]);
 
+  const handleNavClick = useCallback(
+    (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
+      setMobileMenuOpen(false);
+      const isHashLink = href.startsWith("/#");
+      if (!isHashLink) return;
+
+      const sectionId = href.replace("/#", "");
+
+      if (pathname === "/") {
+        e.preventDefault();
+        const el = document.getElementById(sectionId);
+        if (el) {
+          el.scrollIntoView({ behavior: "smooth" });
+        }
+      }
+    },
+    [pathname]
+  );
+
   const { brand, navigation, navCtaLabel } = siteConfig;
-  const ctaLabel = navCtaLabel;
 
   return (
     <nav
@@ -66,7 +90,7 @@ export function Navigation() {
               width={80}
               height={80}
               priority
-              className="transition-transform duration-300 hover:scale-[1.02] object-contain w-12 h-12 sm:w-14 sm:h-14 md:w-16 md:h-16 lg:w-[72px] lg:h-[72px]"
+              className="transition-transform duration-300 hover:scale-[1.02] object-contain w-14 h-14 sm:w-16 sm:h-16 md:w-[72px] md:h-[72px] lg:w-20 lg:h-20"
             />
             <span className="text-lg md:text-xl font-bold tracking-tight hidden sm:block">
               <span className="text-primary">{brand.name.split(" ")[0]}</span>
@@ -80,13 +104,16 @@ export function Navigation() {
           {/* Desktop Navigation */}
           <div className="hidden lg:flex lg:items-center lg:gap-8">
             {navigation.map((item) => {
-              const isActive = pathname === item.href;
+              const isActive =
+                pathname === item.href ||
+                (item.href.startsWith("/#") && pathname === "/");
               return (
                 <Link
                   key={item.href}
                   href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
                   className={`group relative py-2 text-sm font-medium tracking-wide transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background rounded px-1 ${
-                    isActive
+                    isActive && !item.href.startsWith("/#")
                       ? "text-primary"
                       : "text-foreground/70 hover:text-foreground"
                   }`}
@@ -94,7 +121,9 @@ export function Navigation() {
                   {item.label}
                   <span
                     className={`absolute bottom-0 left-0 h-0.5 bg-primary rounded-full transition-all duration-300 ease-out ${
-                      isActive ? "w-full" : "w-0 group-hover:w-full"
+                      isActive && !item.href.startsWith("/#")
+                        ? "w-full"
+                        : "w-0 group-hover:w-full"
                     }`}
                     aria-hidden="true"
                   />
@@ -105,7 +134,7 @@ export function Navigation() {
               asChild
               className="ml-2 font-semibold bg-primary hover:bg-primary text-primary-foreground rounded-xl px-5 h-9 text-sm shadow-md shadow-primary/15 transition-all duration-200 hover:shadow-primary/25 hover:scale-[1.02] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background"
             >
-              <Link href="/contact">{ctaLabel}</Link>
+              <Link href="/contact">{navCtaLabel}</Link>
             </Button>
           </div>
 
@@ -116,13 +145,14 @@ export function Navigation() {
               size="sm"
               className="font-semibold bg-primary hover:bg-primary/90 text-primary-foreground rounded-xl px-4 h-9 text-sm shrink-0"
             >
-              <Link href="/contact">{ctaLabel}</Link>
+              <Link href="/contact">{navCtaLabel}</Link>
             </Button>
             <Button
+              type="button"
               variant="ghost"
               size="icon"
-              className="h-10 w-10 rounded-lg text-foreground hover:text-primary hover:bg-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              className="h-10 w-10 min-w-[44px] min-h-[44px] rounded-lg text-foreground hover:text-primary hover:bg-primary/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 touch-manipulation"
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-nav"
               aria-label={mobileMenuOpen ? "Close menu" : "Open menu"}
@@ -137,16 +167,20 @@ export function Navigation() {
         </div>
       </div>
 
-      {/* Mobile Slide-over Menu */}
-      <div
-        id="mobile-nav"
-        role="dialog"
-        aria-modal="true"
-        aria-label="Mobile navigation"
-        className={`lg:hidden fixed inset-0 z-50 transition-opacity duration-300 ${
-          mobileMenuOpen ? "opacity-100 visible" : "opacity-0 invisible pointer-events-none"
-        }`}
-      >
+      {/* Mobile Slide-over Menu - portaled to body after mount to avoid hydration mismatch */}
+      {mounted &&
+        createPortal(
+          <div
+            id="mobile-nav"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            className={`lg:hidden fixed inset-0 z-[9999] transition-opacity duration-300 ${
+              mobileMenuOpen
+                ? "opacity-100 visible"
+                : "opacity-0 invisible pointer-events-none"
+            }`}
+          >
         {/* Backdrop */}
         <button
           type="button"
@@ -157,43 +191,57 @@ export function Navigation() {
 
         {/* Slide-over Panel */}
         <div
-          className={`absolute top-0 right-0 h-full w-full max-w-xs bg-background/98 backdrop-blur-xl border-l border-border/50 shadow-2xl transition-transform duration-300 ease-out ${
+          className={`absolute top-0 right-0 left-0 sm:left-auto h-full w-full sm:w-auto sm:max-w-xs bg-background/98 backdrop-blur-xl border-l border-border/50 shadow-2xl transition-transform duration-300 ease-out will-change-transform ${
             mobileMenuOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
-          <div className="flex flex-col h-full pt-20 pb-8 px-6">
-            <nav className="flex flex-col gap-1">
-              {navigation.map((item) => {
-                const isActive = pathname === item.href;
-                return (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setMobileMenuOpen(false)}
-                    className={`block py-3 px-4 rounded-lg text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background -outline-offset-2 ${
-                      isActive
-                        ? "text-primary bg-primary/10"
-                        : "text-foreground/80 hover:text-foreground hover:bg-muted/50"
-                    }`}
-                  >
-                    {item.label}
-                  </Link>
-                );
-              })}
+          <div className="flex flex-col h-full pt-16 sm:pt-20 pb-8 px-6">
+            {/* Close button for mobile - visible when menu is open */}
+            <Button
+              type="button"
+              variant="ghost"
+              size="icon"
+              className="absolute top-4 right-4 h-10 w-10 min-w-[44px] min-h-[44px] rounded-lg text-foreground hover:text-primary hover:bg-primary/10 touch-manipulation"
+              onClick={() => setMobileMenuOpen(false)}
+              aria-label="Close menu"
+            >
+              <X className="h-6 w-6" aria-hidden />
+            </Button>
+            <nav className="flex flex-col gap-2 sm:gap-3 flex-1 min-h-0 overflow-y-auto">
+              {navigation.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={(e) => handleNavClick(e, item.href)}
+                  className={`block py-3 px-4 rounded-lg text-base font-medium transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background shrink-0 ${
+                    pathname === item.href ||
+                    (item.href.startsWith("/#") && pathname === "/")
+                      ? "text-primary bg-primary/10"
+                      : "text-foreground/80 hover:text-foreground hover:bg-muted/50"
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              ))}
             </nav>
-            <div className="mt-auto pt-6 border-t border-border/50">
+            <div className="pt-6 mt-6 border-t border-border/50 shrink-0">
               <Button
                 asChild
                 className="w-full font-semibold bg-primary hover:bg-primary/90 text-primary-foreground rounded-full h-11"
               >
-                <Link href="/contact" onClick={() => setMobileMenuOpen(false)}>
-                  {ctaLabel}
+                <Link
+                  href="/contact"
+                  onClick={() => setMobileMenuOpen(false)}
+                >
+                  {navCtaLabel}
                 </Link>
               </Button>
             </div>
           </div>
         </div>
-      </div>
+      </div>,
+          document.body
+        )}
     </nav>
   );
 }

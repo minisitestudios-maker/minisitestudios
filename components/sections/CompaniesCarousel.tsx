@@ -10,12 +10,10 @@ interface Company {
 
 interface CompaniesCarouselProps {
   companies?: Company[];
-  title?: string;
 }
 
 export function CompaniesCarousel({
   companies,
-  title = "Companies we've worked with",
 }: CompaniesCarouselProps = {}) {
   const items =
     companies ??
@@ -28,13 +26,8 @@ export function CompaniesCarousel({
   return (
     <section
       className="py-14 overflow-hidden"
-      aria-label="Companies we've worked with"
+      aria-label="Client logos"
     >
-      <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8 mb-8">
-        <p className="text-center text-xs uppercase tracking-[0.25em] text-white/30 font-medium">
-          {title}
-        </p>
-      </div>
       <div className="relative">
         <div className="absolute left-0 top-0 bottom-0 w-16 md:w-24 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
         <div className="absolute right-0 top-0 bottom-0 w-16 md:w-24 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />

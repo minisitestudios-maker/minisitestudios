@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import Image from "next/image";
-import { Phone, Mail, MapPin, ArrowUpRight } from "lucide-react";
+import { Phone, MapPin, ArrowUpRight } from "lucide-react";
 import { siteConfig } from "@/config/siteConfig";
 
 export function Footer() {
@@ -119,17 +119,6 @@ export function Footer() {
                   <span>{contact.phone}</span>
                 </li>
               )}
-              <li className="flex items-center space-x-3 text-muted-foreground text-sm">
-                <div className="p-2 rounded-full bg-primary/10">
-                  <Mail className="h-4 w-4 text-primary" />
-                </div>
-                <a
-                  href={`mailto:${contact.email}`}
-                  className="hover:text-primary transition-colors"
-                >
-                  {contact.email}
-                </a>
-              </li>
               <li className="flex items-center space-x-3 text-muted-foreground text-sm">
                 <div className="p-2 rounded-full bg-primary/10">
                   <MapPin className="h-4 w-4 text-primary" />

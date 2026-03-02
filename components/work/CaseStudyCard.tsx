@@ -73,11 +73,11 @@ export function CaseStudyCard({ study }: CaseStudyCardProps) {
               { key: "Outcome", value: study.outcome },
             ] as const
           ).map(({ key, value }) => (
-            <div key={key} className="flex gap-2.5 text-sm">
-              <span className="flex-shrink-0 text-[0.65rem] uppercase tracking-[0.12em] text-primary/60 font-semibold w-16 pt-[1px] leading-5">
+            <div key={key} className="flex gap-4 items-start text-sm">
+              <span className="flex-shrink-0 text-[0.65rem] uppercase tracking-[0.12em] text-primary/60 font-semibold w-16 min-w-[4rem] pt-[1px] leading-5">
                 {key}
               </span>
-              <span className="text-white/50 leading-relaxed">{value}</span>
+              <span className="text-white/50 leading-relaxed flex-1 min-w-0">{value}</span>
             </div>
           ))}
         </div>

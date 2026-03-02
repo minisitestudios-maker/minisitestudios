@@ -6,8 +6,11 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const { name, email, phone, location, message } = body;
 
-    if (!name || !email) {
-      return NextResponse.json({ ok: false, error: "Name and email are required" }, { status: 400 });
+    if (!name || !email || !message) {
+      return NextResponse.json(
+        { ok: false, error: "Name, email, and message are required" },
+        { status: 400 }
+      );
     }
 
     const created_at = new Date().toISOString();
@@ -20,12 +23,12 @@ export async function POST(request: NextRequest) {
       email,
       phone || "",
       location || "",
-      message || "",
+      message,
     ]);
 
     return NextResponse.json({ ok: true });
   } catch (error) {
-    console.error("[/api/contact] Error:", error);
+    console.error("[/api/contact] Error:", error instanceof Error ? error.message : error);
     return NextResponse.json({ ok: false }, { status: 500 });
   }
 }

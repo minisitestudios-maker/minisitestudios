@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import { Navigation } from "@/components/navigation";
+import { AppNavBar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { BackgroundWatermark } from "@/components/BackgroundWatermark";
 
@@ -17,8 +17,8 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
   return (
     <>
       {isHomePage && <BackgroundWatermark />}
-      <Navigation />
-      <main className="relative z-10">{children}</main>
+      <AppNavBar />
+      <main className="relative z-10 pb-24 sm:pb-0">{children}</main>
       <Footer />
     </>
   );

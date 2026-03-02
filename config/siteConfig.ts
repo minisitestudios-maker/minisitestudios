@@ -14,6 +14,10 @@ import {
   TrendingUp,
   Shield,
   Globe,
+  RefreshCw,
+  Gauge,
+  Headphones,
+  Target,
 } from "lucide-react";
 
 // Icon map for config-driven icons
@@ -32,6 +36,10 @@ export const iconMap: Record<string, LucideIcon> = {
   TrendingUp,
   Shield,
   Globe,
+  RefreshCw,
+  Gauge,
+  Headphones,
+  Target,
 };
 
 export interface NavItem {
@@ -83,6 +91,28 @@ export interface CaseStudyConfig {
   href?: string;
 }
 
+export interface BenefitConfig {
+  title: string;
+  description: string;
+  icon: string;
+}
+
+export interface PricingFeatureGroup {
+  category: string;
+  items: string[];
+}
+
+export interface PricingTier {
+  name: string;
+  price: string;
+  description: string;
+  subtitle?: string;
+  featureGroups: PricingFeatureGroup[];
+  highlighted?: boolean;
+  ctaLabel: string;
+  ctaHref: string;
+}
+
 export interface ContactInfo {
   phone?: string;
   email: string;
@@ -116,28 +146,26 @@ export const siteConfig = {
     foregroundColor: "#f5f5f5",
   },
 
-  navCtaLabel: "Get a free store audit",
+  navCtaLabel: "Book a Call",
 
   navigation: [
-    { label: "Home", href: "/" },
     { label: "Services", href: "/services" },
     { label: "Work", href: "/work" },
-    { label: "About", href: "/about" },
-    { label: "Contact", href: "/contact" },
+    { label: "Pricing", href: "/#pricing" },
+    { label: "FAQ", href: "/#faq" },
   ] as NavItem[],
 
   hero: {
-    tagline: "Results-Driven Web Development & SEO",
-    headline: "Websites that convert. SEO that ranks. Revenue that grows.",
+    tagline: "Premium Web Development Studio",
+    headline: "We build websites that actually convert visitors into customers.",
     subheadline:
-      "Custom-coded websites and technical SEO built for businesses that measure success in leads and sales. No templates. No fluff. Just results.",
-    ctaPrimary: { label: "Request Proposal", href: "/contact" },
-    ctaSecondary: { label: "Free Strategy Call", href: "/contact" },
+      "Custom-coded, blazing-fast websites with SEO baked in from day one. No templates, no bloat — just clean code that drives leads and revenue.",
+    ctaPrimary: { label: "Book a Free Strategy Call", href: "/contact" },
+    ctaSecondary: { label: "See Our Work", href: "/work" },
     trustSignals: [
-      "Fast load speed",
-      "SEO-first",
-      "Mobile optimized",
-      "No templates",
+      "Fast delivery",
+      "Unlimited revisions",
+      "Conversion-focused",
     ],
   } as HeroConfig,
 
@@ -367,22 +395,143 @@ export const siteConfig = {
     location: "Melbourne, Australia",
   },
 
+  benefits: [
+    {
+      title: "Launch in 3 Days",
+      description: "We move fast. Your site can be live in as little as 3 business days — no endless design cycles.",
+      icon: "Rocket",
+    },
+    {
+      title: "Unlimited Revisions",
+      description: "Not happy with something? We'll revise until it's exactly right. No extra charges, no awkward conversations.",
+      icon: "RefreshCw",
+    },
+    {
+      title: "Conversion-Focused Layout",
+      description: "Every section, button, and headline is designed to drive action — not just look pretty.",
+      icon: "Target",
+    },
+    {
+      title: "Speed + SEO Best Practices",
+      description: "Built on Next.js with Core Web Vitals optimized. Your site loads fast and ranks well from day one.",
+      icon: "Gauge",
+    },
+    {
+      title: "Tracking + Analytics Setup",
+      description: "GA4, conversion events, and UTM tracking configured so you know exactly what's working.",
+      icon: "BarChart3",
+    },
+    {
+      title: "Ongoing Support Option",
+      description: "Need changes after launch? We offer ongoing maintenance and iterative improvements.",
+      icon: "Headphones",
+    },
+  ] as BenefitConfig[],
+
+  pricing: [
+    {
+      name: "Starter",
+      price: "$2,500",
+      description: "A professional, conversion-ready website built to establish credibility and capture leads.",
+      featureGroups: [
+        {
+          category: "Strategy",
+          items: ["Brand & audience positioning", "Conversion-focused site map"],
+        },
+        {
+          category: "Design & Build",
+          items: ["Core conversion website", "Hand-coded in Next.js", "Mobile-first responsive layout"],
+        },
+        {
+          category: "SEO Foundations",
+          items: ["Technical SEO setup", "Metadata & Open Graph", "Core Web Vitals optimized"],
+        },
+        {
+          category: "Launch Support",
+          items: ["Structured revision process", "Analytics integration", "Launch in 5 business days"],
+        },
+      ],
+      ctaLabel: "Get Started",
+      ctaHref: "/contact",
+    },
+    {
+      name: "Growth – Lead Generation System",
+      price: "$5,000",
+      description: "Turn your website into a lead generation engine with conversion-driven architecture.",
+      subtitle: "Built to convert traffic into qualified leads",
+      featureGroups: [
+        {
+          category: "Conversion Strategy",
+          items: ["Lead funnel architecture", "A/B-ready page structure", "Conversion-optimized layouts"],
+        },
+        {
+          category: "SEO & Tracking",
+          items: ["Advanced technical SEO", "GA4 + conversion tracking", "UTM attribution setup"],
+        },
+        {
+          category: "Performance Optimization",
+          items: ["Core Web Vitals tuning", "Speed optimization", "Image & asset pipeline"],
+        },
+        {
+          category: "Post-Launch Support",
+          items: ["Unlimited revisions", "30 days ongoing support", "Launch in 3 business days"],
+        },
+      ],
+      highlighted: true,
+      ctaLabel: "Book a Call",
+      ctaHref: "/contact",
+    },
+    {
+      name: "Authority Build",
+      price: "$10,000+",
+      description: "A full-service performance partnership for brands that demand authority and results.",
+      featureGroups: [
+        {
+          category: "Authority Strategy",
+          items: ["Authority-driven multi-page ecosystem", "Competitive positioning audit", "Content & conversion architecture"],
+        },
+        {
+          category: "Design & Experience",
+          items: ["Custom animations & interactions", "Premium visual design system", "E-commerce / complex integrations"],
+        },
+        {
+          category: "SEO & Data",
+          items: ["Full technical SEO audit", "Schema markup & structured data", "A/B testing setup"],
+        },
+        {
+          category: "Ongoing Partnership",
+          items: ["Unlimited revisions", "Priority launch timeline", "90 days dedicated support"],
+        },
+      ],
+      ctaLabel: "Apply for Build",
+      ctaHref: "/contact",
+    },
+  ] as PricingTier[],
+
   faq: [
     {
       question: "How long does a typical project take?",
-      answer: "Most custom website projects run 6–12 weeks from discovery to launch, depending on scope. We'll give you a clear timeline in your proposal.",
+      answer: "Most projects launch within 3–10 business days depending on scope. Our Starter package delivers in 5 days, Growth in 3 days. Complex builds are scoped individually with a clear timeline upfront.",
     },
     {
-      question: "Do you work with existing sites or only build from scratch?",
-      answer: "Both. We audit and improve existing sites, or build new ones. Many clients come to us for redesigns and technical overhauls.",
+      question: "How do unlimited revisions work?",
+      answer: "On our Growth and Scale plans, you can request as many revisions as needed until you're 100% satisfied. We don't charge extra and we don't drag our feet. Your satisfaction is the finish line.",
     },
     {
-      question: "What's included in your SEO work?",
-      answer: "Technical audits, on-page optimization, metadata, schema markup, sitemaps, and tracking setup. We focus on foundations that compound over time.",
+      question: "What do you need from me to get started?",
+      answer: "Typically: your brand assets (logo, colors, fonts), content or copy direction, and access to any existing platforms. We'll guide you through everything on our kickoff call — no homework required.",
     },
     {
-      question: "Do you offer ongoing support?",
-      answer: "Yes. Maintenance, updates, and iterative improvements are available. Many clients work with us long-term for scaling and optimization.",
+      question: "Who owns the website and code?",
+      answer: "You do. 100%. Once the project is delivered and paid in full, all code, design assets, and content belong to you. No lock-in, no hostage situations.",
+    },
+    {
+      question: "Do you handle hosting and deployment?",
+      answer: "Yes. We deploy on Vercel for optimal performance and handle the entire setup. Hosting costs are minimal (often free for most sites) and we'll walk you through everything.",
+    },
+    {
+      question: "What about analytics and tracking?",
+      answer: "Every build includes GA4 setup and basic conversion tracking. On Growth and Scale plans, we configure full event tracking, UTM attribution, and goal funnels so you can measure ROI from day one.",
     },
   ],
 
