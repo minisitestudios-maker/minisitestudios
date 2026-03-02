@@ -70,7 +70,7 @@ export function NavBar({ items, className }: NavBarProps) {
   return (
     <div
       className={cn(
-        "fixed bottom-0 sm:top-0 left-1/2 -translate-x-1/2 z-50 mb-0 sm:mb-6 sm:pt-6 pb-[env(safe-area-inset-bottom)] sm:pb-0 pointer-events-none",
+        "fixed top-0 left-1/2 -translate-x-1/2 z-50 pt-4 sm:pt-6 pointer-events-none",
         className,
       )}
     >

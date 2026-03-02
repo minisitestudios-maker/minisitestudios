@@ -18,7 +18,7 @@ export function LayoutWrapper({ children }: { children: React.ReactNode }) {
     <>
       {isHomePage && <BackgroundWatermark />}
       <AppNavBar />
-      <main className="relative z-10 pb-24 sm:pb-0">{children}</main>
+      <main className="relative z-10 pt-20 sm:pt-24">{children}</main>
       <Footer />
     </>
   );
